@@ -1,0 +1,14 @@
+id = "gmail"
+name = "Gmail"
+description = "Read, search and draft email."
+category = "email"
+homepage = "https://developers.google.com/gmail"
+brand_color = "#EA4335"
+publisher = "vendor"
+status = "verified"
+access = ["read", "draft"]
+
+[server]
+transport = "http"
+url = "https://gmailmcp.googleapis.com/mcp/v1"
+auth = "oauth"

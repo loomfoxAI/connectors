@@ -1,0 +1,14 @@
+id = "figma"
+name = "Figma"
+description = "Design files, frames, components and variables."
+category = "design"
+homepage = "https://developers.figma.com/docs/figma-mcp-server/"
+brand_color = "#F24E1E"
+publisher = "vendor"
+status = "verified"
+access = ["read", "write"]
+
+[server]
+transport = "http"
+url = "https://mcp.figma.com/mcp"
+auth = "oauth"

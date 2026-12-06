@@ -1,0 +1,22 @@
+id = "stripe"
+name = "Stripe"
+description = "Customers, payments, invoices and products."
+category = "payments"
+homepage = "https://docs.stripe.com/mcp"
+brand_color = "#635BFF"
+publisher = "vendor"
+status = "verified"
+access = ["read", "write"]
+
+[server]
+transport = "http"
+url = "https://mcp.stripe.com"
+auth = "oauth"
+
+[server.local]
+transport = "stdio"
+runner = "npx"
+package = "@stripe/mcp"
+version = "0.3.4"
+args = ["--tools=all"]
+secrets = ["STRIPE_SECRET_KEY"]

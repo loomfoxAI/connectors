@@ -1,0 +1,22 @@
+id = "notion"
+name = "Notion"
+description = "Pages, databases and search."
+category = "docs"
+homepage = "https://developers.notion.com/docs/mcp"
+brand_color = "#000000"
+publisher = "vendor"
+status = "verified"
+access = ["read", "write"]
+
+[server]
+transport = "http"
+url = "https://mcp.notion.com/mcp"
+auth = "oauth"
+
+[server.local]
+transport = "stdio"
+runner = "npx"
+package = "@notionhq/notion-mcp-server"
+version = "2.6.1"
+args = []
+secrets = ["NOTION_TOKEN"]
