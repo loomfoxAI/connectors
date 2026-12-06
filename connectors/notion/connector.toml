@@ -4,8 +4,6 @@ description = "Pages, databases and search."
 category = "docs"
 homepage = "https://developers.notion.com/docs/mcp"
 brand_color = "#000000"
-publisher = "vendor"
-status = "verified"
 access = ["read", "write"]
 
 [server]

@@ -12,8 +12,6 @@
                           # calendar, storage, data, other
    homepage = "https://linear.app/docs/mcp"          # where the server is documented
    brand_color = "#5E6AD2"
-   publisher = "vendor"   # "vendor" if the company runs the server, else "community"
-   status = "community"   # maintainers change this to "verified"
    access = ["read", "write"]   # read, write, draft, post, admin
 
    [server]               # a hosted server
@@ -29,14 +27,20 @@
    [server.local]
    transport = "stdio"
    runner = "npx"                 # npx or uvx
-   package = "@stripe/mcp"
+   package = "@stripe/mcp"        # plain registry name, no version, path or URL
    version = "0.3.4"              # exact version, never latest
-   args = ["--tools=all"]
+   args = ["--tools=all"]         # simple flags only, never runner options
    secrets = ["STRIPE_SECRET_KEY"] # env vars Loomfox asks the user for
    ```
 
+   Only these keys are accepted; anything else fails the check. There is no
+   `publisher` or `status`: new connectors show as "Community" in Loomfox
+   until a maintainer adds them to `verified.toml`.
+
 3. Add `logo.svg`: a single-colour mark in a `0 0 24 24` viewBox, 16 KB at
-   most, filled with the brand colour. Plain shapes only.
+   most, filled with the brand colour. Plain shapes only: no doctype, comments,
+   scripts, links, styles or event attributes. Loomfox uses a copy rebuilt from
+   the allowed parts, never your file as-is.
 4. Run `python3 scripts/validate.py` (Python 3.11 or newer) and open a pull request.
 
 Never put keys, tokens or personal data in a connector.

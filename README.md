@@ -26,8 +26,11 @@ entry runs a program on their Mac. So:
 - Every pull request is reviewed by a maintainer before it merges.
 - Local servers must pin an exact version. `latest` and ranges are rejected.
 - Logos may only contain plain SVG shapes: no scripts, links or styles.
-- New entries from the community are marked `status = "community"`.
-  Maintainers change it to `verified` after checking the server's source.
+- Trust labels are not in contributors' files. `verified.toml`, which only
+  maintainers can change (CODEOWNERS), says which connectors are verified and
+  who publishes them. Everything else shows as "Community".
+- Only fields that pass the checks reach `index.json`, and logos are rebuilt
+  from allowed SVG parts rather than copied.
 
 ## Logos
 

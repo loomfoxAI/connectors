@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
-"""Write dist/index.json: every connector, its logo inline, and a sha256 per entry."""
+"""Write dist/index.json from checked fields only. Refuses to build if any check fails."""
 import hashlib
 import json
-import tomllib
-from pathlib import Path
+import sys
 
-ROOT = Path(__file__).resolve().parent.parent
+from connector import ROOT, load_all
 
 
-def main() -> None:
-    entries = []
-    for folder in sorted(p for p in (ROOT / "connectors").iterdir() if p.is_dir()):
-        c = tomllib.loads((folder / "connector.toml").read_text())
-        c["logo_svg"] = (folder / "logo.svg").read_text().strip()
+def main() -> int:
+    errors: list[str] = []
+    entries = load_all(errors)
+    if errors:
+        for e in errors:
+            print(f"error: {e}")
+        return 1
+    for c in entries:
         body = json.dumps(c, sort_keys=True, separators=(",", ":"))
         c["sha256"] = hashlib.sha256(body.encode()).hexdigest()
-        entries.append(c)
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
-    index = {"schema": 1, "connectors": entries}
-    (out / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+    (out / "index.json").write_text(json.dumps({"schema": 1, "connectors": entries}, indent=2, sort_keys=True) + "\n")
     print(f"wrote dist/index.json with {len(entries)} connectors")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

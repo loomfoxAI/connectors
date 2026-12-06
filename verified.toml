@@ -1,0 +1,24 @@
+# Trust labels. Only maintainers may edit this file (see CODEOWNERS).
+# A connector not listed here shows as "community" in Loomfox.
+
+[figma]
+publisher = "vendor"
+
+[github]
+publisher = "vendor"
+
+[gmail]
+publisher = "vendor"
+
+[linear]
+publisher = "vendor"
+
+[notion]
+publisher = "vendor"
+
+[slack]
+publisher = "vendor"
+
+[stripe]
+publisher = "vendor"
+

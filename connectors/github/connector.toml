@@ -4,8 +4,6 @@ description = "Repositories, issues and pull requests."
 category = "code"
 homepage = "https://github.com/github/github-mcp-server"
 brand_color = "#181717"
-publisher = "vendor"
-status = "verified"
 access = ["read", "write"]
 
 [server]

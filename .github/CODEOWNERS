@@ -1,0 +1,4 @@
+# Trust labels and the checks themselves need a maintainer review.
+/verified.toml @hskang9
+/scripts/ @hskang9
+/.github/ @hskang9

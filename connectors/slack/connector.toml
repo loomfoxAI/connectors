@@ -4,8 +4,6 @@ description = "Channels, messages and search."
 category = "chat"
 homepage = "https://docs.slack.dev/ai/mcp-server"
 brand_color = "#4A154B"
-publisher = "vendor"
-status = "verified"
 access = ["read", "post"]
 
 [server]

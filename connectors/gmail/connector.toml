@@ -4,8 +4,6 @@ description = "Read, search and draft email."
 category = "email"
 homepage = "https://developers.google.com/gmail"
 brand_color = "#EA4335"
-publisher = "vendor"
-status = "verified"
 access = ["read", "draft"]
 
 [server]

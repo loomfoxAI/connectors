@@ -4,8 +4,6 @@ description = "Issues, projects and cycles."
 category = "issues"
 homepage = "https://linear.app/docs/mcp"
 brand_color = "#5E6AD2"
-publisher = "vendor"
-status = "verified"
 access = ["read", "write"]
 
 [server]
