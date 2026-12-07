@@ -5,6 +5,8 @@ checked fields ever reach the index. Trust labels (publisher, verified) are not
 read from contributor files: they come from verified.toml, which only
 maintainers may change (see CODEOWNERS).
 """
+import hashlib
+import json
 import re
 import tomllib
 import xml.etree.ElementTree as ET
@@ -171,9 +173,15 @@ def trust() -> dict:
     """Maintainer-owned trust labels: {id: {"publisher": ..., "verified": True}}."""
     data = tomllib.loads((ROOT / "verified.toml").read_text())
     for cid, entry in data.items():
-        if not ID.match(cid) or set(entry) != {"publisher"} or entry["publisher"] not in {"vendor", "community"}:
+        if (not ID.match(cid) or set(entry) != {"publisher", "sha256"} or entry["publisher"] not in {"vendor", "community"}
+                or not re.match(r"^[0-9a-f]{64}$", str(entry["sha256"]))):
             raise SystemExit(f"verified.toml: bad entry {cid}")
     return data
+
+
+def entry_hash(c: dict) -> str:
+    """sha256 of a checked entry's content, before any trust label is added."""
+    return hashlib.sha256(json.dumps(c, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def load_all(errors: list[str]) -> list[dict]:
@@ -184,6 +192,12 @@ def load_all(errors: list[str]) -> list[dict]:
         if c is None:
             continue
         label = labels.get(c["id"])
+        if label and label["sha256"] != entry_hash(c):
+            # A verified connector was edited: its label no longer vouches for it.
+            errors.append(f"connectors/{c['id']}: changed since a maintainer verified it; "
+                          f"a maintainer must review and update its sha256 in verified.toml "
+                          f"(python3 scripts/hash.py {c['id']})")
+            label = None
         c["status"] = "verified" if label else "community"
         c["publisher"] = label["publisher"] if label else "community"
         out.append(c)

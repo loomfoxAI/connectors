@@ -28,7 +28,9 @@ entry runs a program on their Mac. So:
 - Logos may only contain plain SVG shapes: no scripts, links or styles.
 - Trust labels are not in contributors' files. `verified.toml`, which only
   maintainers can change (CODEOWNERS), says which connectors are verified and
-  who publishes them. Everything else shows as "Community".
+  who publishes them, and pins each one to a sha256 of the reviewed content.
+  Any later edit to a verified connector fails CI until a maintainer reviews
+  it and updates the hash. Everything else shows as "Community".
 - Only fields that pass the checks reach `index.json`, and logos are rebuilt
   from allowed SVG parts rather than copied.
 

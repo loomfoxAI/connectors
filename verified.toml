@@ -1,24 +1,33 @@
 # Trust labels. Only maintainers may edit this file (see CODEOWNERS).
-# A connector not listed here shows as "community" in Loomfox.
+# A connector not listed here shows as "community" in Loomfox. sha256 pins the
+# reviewed content: any later edit to that connector drops its label until a
+# maintainer reviews it again (python3 scripts/hash.py <id>).
 
 [figma]
 publisher = "vendor"
+sha256 = "f2d9321502bd5eb819105c402c4af08666d2a95c9c4892ac56fe9ee612c684fe"
 
 [github]
 publisher = "vendor"
+sha256 = "59633c17367495528f5e168f4665363d1a02bc09a5b2bcb38242f68418924972"
 
 [gmail]
 publisher = "vendor"
+sha256 = "3fe51e474d3d44e23ca2aed8c42e9d59bbfb70d2d136b1045b7d7ccadf902810"
 
 [linear]
 publisher = "vendor"
+sha256 = "542b15aef2f4844074f56565022aad117eb89124fc684615cd88c1b1c4b76eb3"
 
 [notion]
 publisher = "vendor"
+sha256 = "1c44c06ad4a3c9cb3daf6c141dc5abc21d7b87692917107a89946930ff3f04e2"
 
 [slack]
 publisher = "vendor"
+sha256 = "76b03663a2eefc5f0766f1f94abbdf377eaaf89cf6e6aef98fe08e000965b606"
 
 [stripe]
 publisher = "vendor"
+sha256 = "74efaa830ea5ff8168420dd8a245cdbe38e958f0b8a8b8599cfa3a9a88619e7e"
 
