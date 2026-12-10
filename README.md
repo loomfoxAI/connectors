@@ -1,7 +1,7 @@
 # Loomfox connectors
 
-The list of connectors that Loomfox offers when you set up a company or a worker.
-A connector is an MCP server that gives workers access to a tool such as GitHub,
+The list of connectors that Loomfox offers when you set up a company or a bot.
+A connector is an MCP server that gives bots access to a tool such as GitHub,
 Stripe or Figma.
 
 Each connector is one folder under `connectors/`:
