@@ -31,3 +31,7 @@ sha256 = "76b03663a2eefc5f0766f1f94abbdf377eaaf89cf6e6aef98fe08e000965b606"
 publisher = "vendor"
 sha256 = "74efaa830ea5ff8168420dd8a245cdbe38e958f0b8a8b8599cfa3a9a88619e7e"
 
+
+[resend]
+publisher = "vendor"
+sha256 = "3d65a9797d809b64ac1a3efd816e81e55f8a49bda5b28f4c26c3534e5b464e2d"
