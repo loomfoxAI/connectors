@@ -4,7 +4,7 @@ description = "Chat with, list and pull local Ollama models."
 category = "data"
 homepage = "https://github.com/rawveg/ollama-mcp"
 brand_color = "#000000"
-access = ["read", "write"]
+access = ["read", "write", "admin"]
 
 [server]
 transport = "stdio"
