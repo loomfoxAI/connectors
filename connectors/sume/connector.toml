@@ -1,0 +1,12 @@
+id = "sume"
+name = "Sume"
+description = "Make images, video, audio and 3D with Sume's models, paid in Sume credits."
+category = "design"
+homepage = "https://sume.com/assets/mcp"
+brand_color = "#108FFF"
+access = ["read", "write"]
+
+[server]
+transport = "http"
+url = "https://mcp.sume.com/mcp"
+auth = "oauth"
